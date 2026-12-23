@@ -267,3 +267,249 @@ h1, h2, h3, p { margin-top: 0; }
   .toast { bottom: calc(75px + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+/* High-contrast reading surfaces */
+:root {
+  --ink: #142c27;
+  --muted: #46564f;
+  --green: #174b3e;
+  --green-2: #246653;
+  --mint: #e8f2eb;
+  --cream: #f7f5ed;
+  --gold: #8a641c;
+  --line: #c9d2cb;
+}
+
+.topbar {
+  position: relative;
+  z-index: 1;
+  padding: 0 15px;
+  border: 1px solid rgba(255,255,255,.82);
+  border-radius: 0 0 14px 14px;
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 5px 20px rgba(2, 8, 18, .16);
+}
+.mobile-brand { color: #123d33 !important; }
+.mobile-brand strong { color: #123d33; }
+.breadcrumbs, .hijri-date { color: #46564f; }
+.breadcrumbs strong { color: #173a30; }
+.avatar { color: #60430f; }
+.mobile-location { color: #fff; text-shadow: 0 1px 3px #07111f; }
+.mobile-location button { color: #174b3e; background: #fff; }
+.page-heading h1, .section-row h2 {
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0,0,0,.7);
+}
+.eyebrow { color: #ffe2a2; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+.date-pill { border-color: #d7ddd7; color: #243b32; background: #fff; }
+.quiet-link { color: #264e40; }
+.mini-card p, .tracker-panel > p, .stat-card small, .tracker-item small,
+.prayer-status, .method-note, .source-note, .reader-head p, .surah-option-label small {
+  color: #4b5c53;
+}
+.prayer-name, .prayer-row-name, .tracker-item strong, .tracker-stats,
+.prayer-row-time, .mini-card h3, .stat-card strong, .tracker-panel h2 {
+  color: #1d382e;
+}
+.mini-card, .content-card, .tracker-panel, .stat-card, .countdown-card {
+  border-color: #d4ddd5;
+  background: #fff;
+}
+.date-pill, .mini-action, .reader-control, .stepper button,
+.month-pill, .location-dialog input {
+  color: #24463a;
+}
+.bottom-nav {
+  border-top-color: #cbd4cc;
+  background: rgba(255,255,255,.99);
+}
+.bottom-link { color: #40574c; }
+.bottom-link.active { color: #174b3e; }
+.bottom-link.active span { color: #815d18; }
+.sidebar-quote p { color: #fff; }
+.sidebar-quote small, .brand small, .location-button small { color: #d4e0d8; }
+
+.quran-shell[data-mode="juz"] { grid-template-columns: minmax(0,1fr); }
+.quran-shell[data-mode="juz"] .surah-list { display: none; }
+.quran-reader { color: #142c27; background: #fff; }
+.reader-head { border-bottom-color: #d8dfd8; }
+.reader-head h2 { color: #163d32; }
+.reader-head p { color: #45574d; }
+.quran-reader .eyebrow { color: #725314; text-shadow: none; }
+.reader-controls { flex-direction: row; }
+.reader-control { border-color: #bccbc0; color: #174b3e; background: #fff; }
+.quran-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 5px;
+  border: 1px solid #d5ddd5;
+  border-radius: 13px;
+  background: #f0f3ed;
+}
+.quran-mode-tab {
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #304b3e;
+  font-size: 11px;
+  font-weight: 700;
+}
+.quran-mode-tab.active {
+  border-color: #174b3e;
+  background: #174b3e;
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(23,75,62,.2);
+}
+.mushaf-panel { padding: 10px 0 4px; }
+.mushaf-frame {
+  padding: clamp(18px, 4vw, 38px);
+  border: 1px solid #c8a960;
+  border-radius: 16px;
+  outline: 1px solid #e8d9ad;
+  outline-offset: -6px;
+  background: #fbf7e9;
+  box-shadow: inset 0 0 30px rgba(163, 128, 48, .08);
+}
+.mushaf-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  border: 1px solid #d8c68f;
+  border-radius: 9px;
+  color: #284638;
+  font-weight: 700;
+}
+.mushaf-title span { font: 22px/1.5 "Noto Naskh Arabic", "Traditional Arabic", serif; }
+.mushaf-title small { color: #4b5b4b; font-size: 10px; }
+.mushaf-basmala {
+  margin: 18px 0 25px;
+  color: #234c3d;
+  font: 30px/2 "Noto Naskh Arabic", "Traditional Arabic", serif;
+  text-align: center;
+  direction: rtl;
+}
+.mushaf-text {
+  color: #172f29;
+  font: 30px/2.5 "Noto Naskh Arabic", "Traditional Arabic", "Segoe UI", serif;
+  text-align: justify;
+  text-align-last: center;
+  text-justify: inter-word;
+  direction: rtl;
+}
+.mushaf-verse { display: inline; }
+.mushaf-verse-number {
+  display: inline-grid;
+  min-width: 1.75em;
+  height: 1.75em;
+  place-items: center;
+  margin: 0 .24em;
+  border: 1px solid #b99440;
+  border-radius: 50%;
+  color: #725314;
+  font: 12px/1 "Avenir Next", Avenir, sans-serif;
+  vertical-align: middle;
+}
+.waqf-mark { font-size: .92em; font-weight: 800; }
+.waqf-hint { color: #2764a5; }
+.waqf-stop { color: #ad3e2d; }
+.waqf-continue { color: #16725a; }
+.waqf-permissible { color: #8a5ba5; }
+.waqf-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 14px 0 8px;
+  color: #304a3d;
+  font-size: 10px;
+}
+.waqf-legend strong { color: #173a30; }
+.waqf-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.waqf-swatch { width: 10px; height: 10px; border-radius: 50%; }
+.waqf-swatch.waqf-stop { background: #ad3e2d; }
+.waqf-swatch.waqf-continue { background: #16725a; }
+.waqf-swatch.waqf-permissible { background: #8a5ba5; }
+
+.juz-intro {
+  display: grid;
+  gap: 5px;
+  margin: 4px 0 14px;
+  padding: 15px;
+  border-left: 4px solid #bc984d;
+  border-radius: 8px;
+  background: #f7f4e9;
+  color: #263d32;
+}
+.juz-intro strong { font-size: 13px; }
+.juz-intro span { color: #4a5b51; font-size: 11px; }
+.juz-list { display: grid; gap: 9px; }
+.juz-card {
+  overflow: hidden;
+  border: 1px solid #cbd5cc;
+  border-radius: 12px;
+  background: #fff;
+}
+.juz-card summary {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 57px;
+  padding: 9px 13px;
+  color: #1e3d31;
+  cursor: pointer;
+  list-style: none;
+}
+.juz-card summary::-webkit-details-marker { display: none; }
+.juz-badge {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #c4a45e;
+  border-radius: 50%;
+  background: #fbf7e9;
+  color: #684f1e;
+  font-size: 11px;
+  font-weight: 800;
+}
+.juz-title { flex: 1; font-size: 12px; font-weight: 700; }
+.juz-verse-count { color: #4c5d52; font-size: 10px; }
+.juz-chevron { color: #174b3e; font-size: 17px; transition: transform .18s; }
+.juz-card[open] .juz-chevron { transform: rotate(180deg); }
+.juz-content { padding: 0 14px 12px; }
+.juz-surah-heading {
+  margin: 14px 0 0;
+  padding: 11px 0 6px;
+  border-top: 1px solid #dce3db;
+  color: #174b3e;
+  font: 700 13px "Avenir Next", Avenir, sans-serif;
+}
+.juz-surah-heading span { color: #536258; font-size: 10px; font-weight: 500; }
+.juz-ayah { padding: 8px 0 11px; border-bottom: 1px solid #edf0ea; }
+.juz-ayah-ref { margin-bottom: 4px; color: #5a685f; font-size: 9px; font-weight: 700; }
+.juz-reading { margin: 0; color: #1e3028; font: 500 15px/1.9 "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.mushaf-panel .source-note, .quran-reader .source-note { color: #4c5b51; }
+
+@media (max-width: 760px) {
+  .topbar { padding: 0 7px; }
+  .mobile-brand strong { max-width: 132px; }
+  .reader-controls { flex-direction: row; }
+  .quran-reader { padding: 13px; }
+  .quran-mode-tabs { gap: 5px; }
+  .quran-mode-tab { min-height: 46px; padding: 7px 5px; font-size: 10px; }
+  .mushaf-frame { padding: 16px 13px; }
+  .mushaf-title span { font-size: 19px; }
+  .mushaf-text { font-size: 27px; line-height: 2.45; }
+  .mushaf-basmala { font-size: 25px; }
+  .waqf-legend { gap: 8px 12px; font-size: 9px; }
+  .juz-card summary { gap: 8px; padding: 9px; }
+  .juz-verse-count { font-size: 9px; }
+  .juz-reading { font-size: 14px; }
+}
