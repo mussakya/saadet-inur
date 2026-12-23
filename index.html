@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#112d2b" />
+    <meta name="description" content="Namaz vakitlerini, ibadetlerini ve Kur'an okumalarını tek yerde takip et." />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>SÂÂDET-İ'NUR — İbadet yolculuğun</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" data-page="home" aria-label="SÂÂDET-İ'NUR ana sayfa">
+          <span class="brand-mark" aria-hidden="true">ه</span>
+          <span>SÂÂDET-İ'NUR<span class="brand-dot">.</span><small>İbadet yolculuğun</small></span>
+        </a>
+        <div class="side-label">MENÜ</div>
+        <nav class="side-nav" aria-label="Ana menü">
+          <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span> Ana sayfa</button>
+          <button class="nav-link" data-page="prayers"><span class="nav-icon">◷</span> Namaz vakitleri</button>
+          <button class="nav-link" data-page="tracker"><span class="nav-icon">◉</span> İbadet takibi</button>
+          <button class="nav-link" data-page="quran"><span class="nav-icon">۞</span> Kur'an-ı Kerim</button>
+        </nav>
+        <div class="sidebar-quote">
+          <span class="quote-spark">✦</span>
+          <p>“Kalpler ancak Allah’ı anmakla huzur bulur.”</p>
+          <small>Ra’d Suresi, 28</small>
+        </div>
+        <button class="location-button" id="location-button">
+          <span class="location-pin">⌖</span>
+          <span><small>KONUMUN</small><strong id="sidebar-city">İstanbul, Türkiye</strong></span>
+          <span class="chevron">›</span>
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">ه</span><strong>SÂÂDET-İ'NUR<span class="brand-dot">.</span></strong></div>
+          <div class="breadcrumbs"><span>İbadet alanın</span><span class="crumb-divider">/</span><strong id="page-title">Ana sayfa</strong></div>
+          <div class="topbar-actions">
+            <span class="hijri-date" id="hijri-date">Hicrî tarih</span>
+            <button class="icon-button" id="location-top-button" aria-label="Konumu değiştir">⌖</button>
+            <div class="avatar" aria-label="Profil">S</div>
+          </div>
+        </header>
+        <div class="mobile-location" id="mobile-location"><span>⌖</span><span id="mobile-city">İstanbul, Türkiye</span><button id="mobile-location-button">Değiştir</button></div>
+        <section id="page-content" aria-live="polite"></section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Mobil menü">
+        <button class="bottom-link active" data-page="home"><span>⌂</span><small>Ana sayfa</small></button>
+        <button class="bottom-link" data-page="prayers"><span>◷</span><small>Vakitler</small></button>
+        <button class="bottom-link" data-page="tracker"><span>◉</span><small>Takip</small></button>
+        <button class="bottom-link" data-page="quran"><span>۞</span><small>Kur'an</small></button>
+      </nav>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="location-dialog" id="location-dialog">
+      <form method="dialog" id="location-form">
+        <button class="dialog-close" value="cancel" aria-label="Kapat">×</button>
+        <span class="eyebrow">KONUM AYARLARI</span>
+        <h2>Vakitlerini bulunduğun yere göre gösterelim.</h2>
+        <label for="city-input">Şehir</label>
+        <input id="city-input" name="city" value="İstanbul" autocomplete="address-level2" />
+        <button class="primary-button location-submit" value="save">Şehri güncelle <span>→</span></button>
+        <button class="text-button" type="button" id="use-location">Konumumu kullan</button>
+      </form>
+    </dialog>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,253 @@
+:root {
+  color-scheme: light;
+  --ink: #172e2b;
+  --muted: #82908a;
+  --green: #163d38;
+  --green-2: #24574e;
+  --mint: #e8f0e9;
+  --cream: #f7f8f5;
+  --gold: #d3a75d;
+  --line: #e9ede8;
+  --white: #fff;
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; background: var(--cream); color: var(--ink); }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.app-shell { min-height: 100vh; }
+
+.sidebar {
+  width: 252px; position: fixed; inset: 0 auto 0 0; z-index: 4; display: flex; flex-direction: column;
+  padding: 32px 20px 22px; background: #112d2b; color: #f8faf5;
+}
+.brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; font: 800 24px "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -.8px; }
+.brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #688178; border-radius: 13px; color: #e3c180; font: 22px Georgia, serif; }
+.brand-dot { color: #d3a75d; }
+.brand small { display: block; margin-top: 2px; color: #a7b6ac; font: 500 10px "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: .2px; }
+.side-label { margin: 52px 0 13px 10px; color: #81958c; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+.side-nav { display: grid; gap: 7px; }
+.nav-link { display: flex; align-items: center; gap: 13px; width: 100%; padding: 12px 13px; border: 0; border-radius: 12px; background: transparent; color: #b7c5bd; text-align: left; font-size: 12px; transition: background .2s, color .2s, transform .2s; }
+.nav-link:hover { color: white; transform: translateX(2px); }
+.nav-link.active { background: #244541; color: #fff; box-shadow: inset 3px 0 #d3a75d; }
+.nav-icon { width: 19px; color: #c4d2c8; font: 18px Georgia, serif; text-align: center; }
+.sidebar-quote { margin-top: auto; padding: 17px 17px 16px; border: 1px solid #2e4a44; border-radius: 15px; background: #193734; }
+.quote-spark { color: #e1be7a; font-size: 17px; }
+.sidebar-quote p { margin: 11px 0 9px; color: #e1e9e1; font: 500 12px/1.7 Manrope, sans-serif; }
+.sidebar-quote small { color: #99aba0; font-size: 10px; }
+.location-button { display: flex; align-items: center; gap: 11px; margin-top: 21px; padding: 13px 10px; border: 0; background: transparent; color: white; text-align: left; }
+.location-pin { color: #e1be7a; font-size: 21px; }
+.location-button small { display: block; margin-bottom: 4px; color: #81958c; font-size: 8px; letter-spacing: 1px; }
+.location-button strong { font-size: 11px; font-weight: 500; }
+.chevron { margin-left: auto; color: #9fb0a6; font-size: 22px; }
+
+.main-content { min-height: 100vh; margin-left: 252px; padding: 0 48px 56px; }
+.topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.breadcrumbs { display: flex; gap: 11px; align-items: center; color: #929d97; font-size: 11px; }
+.breadcrumbs strong { color: #334641; font-weight: 600; }
+.crumb-divider { color: #c3cbc5; }
+.topbar-actions { display: flex; align-items: center; gap: 15px; }
+.hijri-date { color: #77877e; font-size: 10px; }
+.icon-button { display: none; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 11px; background: white; color: var(--green); font-size: 18px; }
+.avatar { width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid #e8d8ba; border-radius: 50%; background: #f3ead9; color: #795a2d; font-size: 12px; font-weight: 700; }
+.mobile-brand, .mobile-location, .bottom-nav { display: none; }
+#page-content { max-width: 1170px; margin: 0 auto; }
+.page-heading { display: flex; align-items: end; justify-content: space-between; margin: 28px 0 18px; }
+.eyebrow { color: #9a8055; font-size: 9px; font-weight: 700; letter-spacing: 1.7px; }
+h1, h2, h3, p { margin-top: 0; }
+.page-heading h1 { margin: 7px 0 0; font: 700 25px Manrope, sans-serif; letter-spacing: -.8px; }
+.subtle { color: var(--muted); font-size: 11px; }
+.date-pill { padding: 9px 13px; border: 1px solid var(--line); border-radius: 10px; background: white; color: #607068; font-size: 10px; }
+.dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(235px, .82fr); gap: 17px; }
+.hero-card { position: relative; min-height: 220px; overflow: hidden; display: flex; align-items: center; padding: 29px 32px; border-radius: 19px; background: radial-gradient(ellipse at 87% 14%, rgba(119,153,119,.24), transparent 34%), linear-gradient(120deg, #163d38, #214b42 73%, #30594d); color: white; }
+.hero-card::after { content: ""; position: absolute; width: 260px; height: 260px; right: 7%; top: -110px; border: 1px solid rgba(224,199,147,.14); border-radius: 50%; box-shadow: 0 0 0 24px rgba(224,199,147,.035), 0 0 0 48px rgba(224,199,147,.025); }
+.hero-copy { position: relative; z-index: 1; max-width: 430px; }
+.hero-kicker { color: #ddc894; font-size: 9px; font-weight: 700; letter-spacing: 1.6px; }
+.hero-card h2 { margin: 10px 0 7px; font: 600 23px/1.3 "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -.5px; }
+.hero-card p { margin-bottom: 20px; color: #bdccc3; font-size: 11px; }
+.next-time { display: flex; align-items: center; gap: 17px; }
+.next-time strong { color: #f2d89f; font: 700 31px "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -1px; }
+.next-time span { color: #c5d2c9; font-size: 10px; line-height: 1.7; }
+.next-time b { color: white; font-weight: 600; }
+.hero-orb { position: absolute; right: 38px; bottom: -34px; z-index: 1; width: 148px; height: 148px; display: grid; place-items: center; border: 1px solid rgba(234,210,161,.28); border-radius: 50%; color: #edcc8c; font-size: 70px; opacity: .8; }
+.countdown-card { display: flex; flex-direction: column; justify-content: center; padding: 22px 22px; border: 1px solid #e7ece7; border-radius: 19px; background: white; }
+.countdown-card .eyebrow { letter-spacing: 1.3px; }
+.countdown-label { margin: 16px 0 4px; color: #687972; font-size: 10px; }
+.countdown-value { color: #1d4039; font: 700 27px "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -.8px; }
+.countdown-foot { margin-top: 7px; color: #a0aaa4; font-size: 9px; }
+.countdown-bar { height: 4px; overflow: hidden; margin-top: 17px; border-radius: 5px; background: #edf1ec; }
+.countdown-bar span { display: block; height: 100%; width: 64%; border-radius: 5px; background: linear-gradient(90deg, #668c72, #d6b46d); }
+.section-row { display: flex; align-items: center; justify-content: space-between; margin: 24px 0 12px; }
+.section-row h2 { margin: 0; font: 700 14px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.quiet-link { padding: 5px 0; border: 0; background: none; color: #71847a; font-size: 10px; }
+.prayer-grid { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 9px; }
+.prayer-card { min-height: 102px; padding: 14px 13px 12px; border: 1px solid var(--line); border-radius: 14px; background: white; transition: transform .2s, box-shadow .2s; }
+.prayer-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px #172e2b0d; }
+.prayer-card.next { border-color: #b7cabc; background: #eaf1ea; }
+.prayer-name { color: #718079; font-size: 9px; }
+.prayer-time { margin: 12px 0 7px; color: #233d37; font: 700 18px "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -.5px; }
+.prayer-status { color: #a0aaa4; font-size: 8px; }
+.prayer-card.next .prayer-status { color: #62816b; }
+.cards-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.mini-card { min-height: 146px; padding: 19px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+.mini-top { display: flex; align-items: center; justify-content: space-between; }
+.mini-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: #edf3ee; color: #426d58; font: 17px Georgia, serif; }
+.mini-card h3 { margin: 15px 0 5px; font: 700 13px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.mini-card p { margin: 0; color: #8b9991; font-size: 10px; }
+.mini-action { padding: 8px 11px; border: 1px solid #e5ebe5; border-radius: 9px; background: #fff; color: #48665a; font-size: 9px; }
+.mini-action:hover, .primary-button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.progress-track { height: 5px; margin-top: 13px; overflow: hidden; border-radius: 5px; background: #edf1ed; }
+.progress-track span { display: block; height: 100%; border-radius: inherit; background: #6f9478; transition: width .3s ease; }
+.tracker-stats { display: flex; gap: 17px; margin-top: 11px; color: #8b9991; font-size: 9px; }
+.tracker-stats strong { color: #405a50; }
+
+.content-card { padding: 23px; border: 1px solid var(--line); border-radius: 17px; background: white; }
+.prayer-page-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 17px; }
+.prayer-list { display: grid; }
+.prayer-row { display: flex; align-items: center; justify-content: space-between; padding: 15px 2px; border-bottom: 1px solid #eff2ee; }
+.prayer-row:last-child { border-bottom: 0; }
+.prayer-row-name { display: flex; align-items: center; gap: 11px; color: #43584e; font-size: 11px; }
+.prayer-row-dot { width: 8px; height: 8px; border-radius: 50%; background: #dce5dc; }
+.prayer-row.current .prayer-row-dot { background: #caa35d; box-shadow: 0 0 0 4px #f7f0e2; }
+.prayer-row-time { font: 700 15px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.method-note { margin: 13px 0 0; color: #89978f; font-size: 9px; line-height: 1.6; }
+.tracker-overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-bottom: 16px; }
+.stat-card { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+.stat-card small { color: #89978f; font-size: 9px; }
+.stat-card strong { display: block; margin-top: 9px; color: #26443c; font: 700 21px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.tracker-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.tracker-panel { padding: 19px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+.tracker-panel h2 { margin-bottom: 4px; font: 700 14px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.tracker-panel > p { margin-bottom: 14px; color: #89978f; font-size: 10px; }
+.tracker-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 0; border-bottom: 1px solid #eff2ee; }
+.tracker-item:last-child { border: 0; }
+.tracker-item strong { display: block; color: #3d564c; font-size: 10px; font-weight: 600; }
+.tracker-item small { color: #9aa59f; font-size: 9px; }
+.stepper { display: flex; align-items: center; gap: 9px; }
+.stepper button { width: 27px; height: 27px; border: 1px solid #e4eae4; border-radius: 8px; background: #f9faf8; color: #55705f; }
+.stepper b { min-width: 17px; color: #354e43; font-size: 11px; text-align: center; }
+.month-pills { display: flex; gap: 7px; margin: 13px 0; }
+.month-pill { padding: 7px 10px; border: 1px solid #e6ece6; border-radius: 20px; background: white; color: #79877f; font-size: 9px; }
+.month-pill.active { border-color: #c8d8c9; background: #eef4ed; color: #456b50; }
+.fast-action-row { display: flex; align-items: center; justify-content: space-between; padding-top: 13px; }
+.fast-count { color: #365447; font: 700 23px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.fast-count small { color: #87958c; font: 400 9px "DM Sans", sans-serif; }
+.primary-button { display: inline-flex; align-items: center; gap: 12px; padding: 10px 14px; border: 0; border-radius: 10px; background: var(--green); color: white; font-size: 10px; transition: transform .2s, filter .2s; }
+.fasting-log { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 13px; }
+.fasting-chip { padding: 6px 9px; border-radius: 8px; background: #f3f5f0; color: #77857d; font-size: 9px; }
+
+.quran-shell { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 15px; }
+.surah-list { max-height: 690px; overflow: auto; padding: 8px; border: 1px solid var(--line); border-radius: 16px; background: white; scrollbar-width: thin; }
+.surah-option { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: 0; border-radius: 10px; background: transparent; color: #66776e; text-align: left; }
+.surah-option:hover, .surah-option.active { background: #eff4ef; color: #244b3d; }
+.surah-number { width: 25px; height: 25px; display: grid; place-items: center; transform: rotate(45deg); border: 1px solid #e2e9df; border-radius: 7px; color: #71867a; font-size: 9px; }
+.surah-number span { transform: rotate(-45deg); }
+.surah-option-label { display: flex; flex: 1; justify-content: space-between; gap: 5px; font-size: 9px; }
+.surah-option-label small { color: #9aa69e; font-size: 8px; }
+.quran-reader { min-height: 520px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+.reader-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid #edf1ec; }
+.reader-head h2 { margin: 4px 0 0; font: 700 18px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.reader-head p { margin: 4px 0 0; color: #97a39b; font-size: 9px; }
+.reader-controls { display: flex; gap: 7px; }
+.reader-control { padding: 9px 11px; border: 1px solid #e5ebe5; border-radius: 9px; background: white; color: #60766a; font-size: 9px; }
+.reader-control.playing { border-color: #4a7560; background: #edf4ee; color: #355a45; }
+.bismillah { margin: 20px 0; color: #42705a; font: 20px/1.8 Georgia, serif; text-align: center; }
+.verse-list { display: grid; }
+.verse { padding: 14px 3px; border-bottom: 1px solid #eff2ee; }
+.verse:last-child { border-bottom: 0; }
+.verse-arabic { color: #24473d; font: 25px/2.1 Georgia, serif; text-align: right; direction: rtl; }
+.verse-latin { margin-top: 7px; color: #7d6849; font: 500 12px/1.9 "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.verse-number { display: inline-grid; width: 19px; height: 19px; place-items: center; margin-right: 7px; border-radius: 50%; background: #eef3ed; color: #67836d; font: 9px "DM Sans", sans-serif; vertical-align: 1px; }
+.source-note { margin: 11px 0 0; color: #9aa59f; font-size: 9px; line-height: 1.6; }
+.loading-message { padding: 35px 10px; color: #8b9991; font-size: 11px; text-align: center; }
+
+.location-dialog { width: min(390px, calc(100% - 32px)); padding: 0; border: 0; border-radius: 19px; box-shadow: 0 25px 70px #112d2b33; }
+.location-dialog::backdrop { background: #10242177; backdrop-filter: blur(3px); }
+.location-dialog form { position: relative; padding: 27px; }
+.dialog-close { position: absolute; top: 15px; right: 16px; width: 29px; height: 29px; border: 0; border-radius: 50%; background: #f2f4f0; color: #718078; font-size: 20px; }
+.location-dialog h2 { max-width: 290px; margin: 10px 0 19px; font: 700 20px/1.35 Manrope, sans-serif; }
+.location-dialog label { display: block; margin-bottom: 7px; color: #708078; font-size: 10px; }
+.location-dialog input { width: 100%; padding: 12px; border: 1px solid #dfe7df; border-radius: 10px; outline: 0; color: #30483e; }
+.location-dialog input:focus { border-color: #6f9478; box-shadow: 0 0 0 3px #6f947820; }
+.location-submit { width: 100%; justify-content: space-between; margin-top: 13px; }
+.text-button { width: 100%; margin-top: 12px; padding: 8px; border: 0; background: transparent; color: #64816d; font-size: 10px; }
+.toast { position: fixed; z-index: 10; left: 50%; bottom: 24px; max-width: calc(100% - 30px); padding: 11px 15px; transform: translate(-50%, 15px); border-radius: 10px; background: #183a34; color: white; font-size: 11px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+@media (min-width: 1500px) { .main-content { padding-right: 7vw; padding-left: 7vw; } }
+@media (max-width: 1100px) {
+  .main-content { padding-right: 28px; padding-left: 28px; }
+  .sidebar { width: 220px; }
+  .main-content { margin-left: 220px; }
+  .prayer-grid { grid-template-columns: repeat(3, 1fr); }
+  .hero-orb { right: 14px; opacity: .45; }
+}
+@media (max-width: 760px) {
+  .sidebar { display: none; }
+  .main-content { margin: 0; padding: 0 16px calc(88px + env(safe-area-inset-bottom)); }
+  .topbar { height: 62px; }
+  .mobile-brand { display: flex; align-items: center; gap: 8px; color: var(--green); font: 800 18px Manrope, sans-serif; }
+  .mobile-brand strong { max-width: 116px; overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+  .mobile-brand .brand-mark { width: 30px; height: 30px; border-color: #dce6dc; color: #a4864f; font-size: 17px; }
+  .breadcrumbs { display: none; }
+  .topbar-actions { gap: 9px; }
+  .hijri-date { max-width: 122px; font-size: 9px; text-align: right; }
+  .avatar { width: 29px; height: 29px; }
+  .icon-button { display: grid; place-items: center; width: 30px; height: 30px; font-size: 16px; }
+  .mobile-location { display: flex; align-items: center; gap: 7px; padding: 10px 0 3px; color: #839188; font-size: 10px; }
+  .mobile-location > span:first-child { color: #b19157; font-size: 14px; }
+  .mobile-location button { margin-left: auto; padding: 4px 8px; border: 0; border-radius: 7px; background: #edf2eb; color: #55705f; font-size: 9px; }
+  .page-heading { margin: 20px 0 14px; }
+  .page-heading h1 { font-size: 21px; }
+  .page-heading .eyebrow { font-size: 8px; }
+  .date-pill { padding: 7px 9px; font-size: 9px; }
+  .hero-card { min-height: 190px; padding: 23px 20px; border-radius: 16px; }
+  .hero-card h2 { max-width: 280px; font-size: 21px; }
+  .hero-card p { max-width: 240px; font-size: 10px; line-height: 1.6; }
+  .hero-orb { right: -24px; bottom: -35px; width: 120px; height: 120px; font-size: 56px; opacity: .27; }
+  .next-time strong { font-size: 27px; }
+  .dashboard-grid { grid-template-columns: 1fr; gap: 11px; }
+  .countdown-card { min-height: 114px; padding: 16px 18px; }
+  .countdown-label { margin-top: 10px; }
+  .countdown-value { font-size: 23px; }
+  .countdown-bar { margin-top: 10px; }
+  .section-row { margin: 20px 0 10px; }
+  .section-row h2 { font-size: 13px; }
+  .prayer-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .prayer-card { min-height: 86px; padding: 11px; border-radius: 12px; }
+  .prayer-time { margin: 9px 0 5px; font-size: 16px; }
+  .cards-row { gap: 8px; margin-top: 10px; }
+  .mini-card { min-height: 148px; padding: 14px; border-radius: 14px; }
+  .mini-card h3 { font-size: 11px; }
+  .mini-card p { font-size: 9px; line-height: 1.5; }
+  .mini-icon { width: 30px; height: 30px; }
+  .mini-action { padding: 7px 8px; font-size: 8px; }
+  .tracker-stats { gap: 9px; font-size: 8px; }
+  .bottom-nav { position: fixed; inset: auto 0 0; z-index: 5; display: grid; grid-template-columns: repeat(4,1fr); padding: 8px 9px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid #e9ede8; background: #ffffffed; backdrop-filter: blur(16px); }
+  .bottom-link { display: grid; justify-items: center; gap: 3px; padding: 3px; border: 0; background: transparent; color: #9aa69e; }
+  .bottom-link span { font: 19px Georgia, serif; }
+  .bottom-link small { font-size: 8px; }
+  .bottom-link.active { color: #315a46; }
+  .bottom-link.active span { color: #a48248; }
+  .prayer-page-grid, .tracker-layout { grid-template-columns: 1fr; gap: 11px; }
+  .content-card { padding: 17px; }
+  .tracker-overview { gap: 7px; }
+  .stat-card { padding: 12px; }
+  .stat-card small { font-size: 8px; }
+  .stat-card strong { font-size: 17px; }
+  .quran-shell { grid-template-columns: 1fr; gap: 10px; }
+  .surah-list { display: flex; gap: 6px; max-height: none; overflow: auto; padding: 7px; }
+  .surah-option { flex: 0 0 auto; width: auto; padding: 7px 9px; background: #f8faf7; }
+  .surah-option-label { display: block; min-width: 65px; }
+  .surah-option-label small { display: block; margin-top: 3px; }
+  .surah-number { width: 23px; height: 23px; }
+  .quran-reader { min-height: 430px; padding: 16px; }
+  .reader-head { align-items: start; }
+  .reader-controls { flex-direction: column; }
+  .reader-control { padding: 7px 9px; }
+  .verse-arabic { font-size: 23px; }
+  .verse-latin { font-size: 11px; }
+  .toast { bottom: calc(75px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }

@@ -1,0 +1,18 @@
+{
+  "name": "SÂÂDET-İ'NUR — İbadet yolculuğun",
+  "short_name": "SÂÂDET-İ'NUR",
+  "description": "Namaz vakitleri, ibadet takibi ve Kur'an okuma uygulaması.",
+  "lang": "tr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f5",
+  "theme_color": "#112d2b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
