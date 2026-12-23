@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset=".48" stop-color="#0b1f2a"/>
+      <stop offset="1" stop-color="#102c31"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#dfbc78" stop-opacity=".25"/>
+      <stop offset=".55" stop-color="#dfbc78" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#dfbc78" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="stars" width="190" height="190" patternUnits="userSpaceOnUse">
+      <path d="M95 10l10 75 75 10-75 10-10 75-10-75-75-10 75-10z" fill="none" stroke="#cfb77c" stroke-width="2" opacity=".11"/>
+      <circle cx="95" cy="95" r="43" fill="none" stroke="#cfb77c" stroke-width="2" opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect width="3840" height="2160" fill="url(#bg)"/>
+  <rect width="3840" height="2160" fill="url(#stars)"/>
+  <circle cx="3150" cy="480" r="980" fill="url(#halo)"/>
+  <circle cx="3150" cy="480" r="260" fill="#091621" opacity=".95"/>
+  <circle cx="3228" cy="418" r="252" fill="#dfc88f" opacity=".92"/>
+  <g fill="none" stroke="#dabd82" opacity=".16" stroke-width="5">
+    <circle cx="3150" cy="480" r="340"/>
+    <circle cx="3150" cy="480" r="430"/>
+    <circle cx="3150" cy="480" r="520"/>
+    <path d="M3150 140l50 290 290 50-290 50-50 290-50-290-290-50 290-50z"/>
+  </g>
+  <g opacity=".34" fill="#d8bd7f">
+    <path d="M240 1980v-390h80v390zm110-390h30v390h-30zm-170 390v-78h270v78zm60-260l65-110 65 110zm-30 0h190v34H210zm720 260v-520h95v520zm120-520h34v520h-34zm-180 520v-82h324v82zm82-330l78-150 78 150zm-38 0h232v40H994zm-160 330v-115h70v115zm760 0v-300h82v300zm110-300h28v300h-28zm-140 300v-68h210v68zm50-220l55-95 55 95zm-16 0h142v30h-142zm-520-400v-420h62v420zm86-420h22v420h-22zm-118 420v-62h170v62zm45-310l40-90 40 90zm-16 0h112v26H979zm2100 310v-520h95v520zm120-520h34v520h-34zm-180 520v-82h324v82zm82-330l78-150 78 150zm-38 0h232v40h-232z"/>
+  </g>
+  <g fill="#e0c78e" opacity=".12">
+    <text x="1920" y="1010" text-anchor="middle" font-family="serif" font-size="500">۞</text>
+  </g>
+  <g fill="none" stroke="#d7bc7a" opacity=".09" stroke-width="3">
+    <path d="M0 1800h3840M0 1860h3840M0 1920h3840M0 1980h3840"/>
+  </g>
+  <rect width="3840" height="2160" fill="none" stroke="#dabd82" stroke-width="12" opacity=".08"/>
+</svg>

@@ -13,14 +13,30 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; background: var(--cream); color: var(--ink); }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #080f1d url("./islamic-4k.svg") center top / cover fixed no-repeat;
+  color: var(--ink);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 82% 10%, rgba(212, 178, 106, .11), transparent 24rem),
+    linear-gradient(135deg, rgba(7, 18, 31, .94), rgba(7, 24, 30, .74));
+  pointer-events: none;
+}
 button, input, select { font: inherit; }
 button { cursor: pointer; }
 .app-shell { min-height: 100vh; }
 
 .sidebar {
   width: 252px; position: fixed; inset: 0 auto 0 0; z-index: 4; display: flex; flex-direction: column;
-  padding: 32px 20px 22px; background: #112d2b; color: #f8faf5;
+  padding: 32px 20px 22px; background: linear-gradient(165deg, rgba(7, 18, 31, .98), rgba(15, 47, 50, .96)); color: #f8faf5;
+  box-shadow: 18px 0 55px rgba(2, 8, 18, .22);
 }
 .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; font: 800 24px "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -.8px; }
 .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #688178; border-radius: 13px; color: #e3c180; font: 22px Georgia, serif; }
@@ -145,7 +161,7 @@ h1, h2, h3, p { margin-top: 0; }
 .surah-number span { transform: rotate(-45deg); }
 .surah-option-label { display: flex; flex: 1; justify-content: space-between; gap: 5px; font-size: 9px; }
 .surah-option-label small { color: #9aa69e; font-size: 8px; }
-.quran-reader { min-height: 520px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+.quran-reader { min-height: 520px; padding: 22px; border: 1px solid rgba(220, 201, 150, .42); border-radius: 16px; background: rgba(255, 255, 255, .94); backdrop-filter: blur(18px); box-shadow: 0 20px 60px rgba(5, 18, 24, .14); }
 .reader-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid #edf1ec; }
 .reader-head h2 { margin: 4px 0 0; font: 700 18px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
 .reader-head p { margin: 4px 0 0; color: #97a39b; font-size: 9px; }

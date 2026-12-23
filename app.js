@@ -362,11 +362,6 @@ async function loadSurah(id) {
   const button = document.querySelector("#audio-toggle");
   button.textContent = "▶ Dinle";
   button.classList.remove("playing");
-  if (numericId === 1) {
-    meta.textContent = "Mekkî · 7 ayet · Abdülbasit telaffuzu";
-    content.innerHTML = `<div class="verse-list">${alFatiha.map((verse, i) => `<article class="verse"><div class="verse-arabic" lang="ar">${verse.arabic} <span class="verse-number">${i + 1}</span></div><div class="verse-latin">${verse.latin}</div></article>`).join("")}</div><p class="source-note">Türkçe okunuş gösterimi Abdülbasit Abdussamed'in Murattal telaffuzuna göre hazırlanmıştır. Tilavet için Arapça metni esas alınır.</p>`;
-    return;
-  }
   try {
     if (!quranReadings) {
       const response = await fetch("./quran-readings.json");

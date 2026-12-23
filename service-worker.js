@@ -1,5 +1,5 @@
 const CACHE_NAME = "saadet-inur-shell-v2";
-const APP_FILES = ["./", "./index.html", "./styles.css", "./app.js", "./quran-readings.json", "./manifest.webmanifest", "./icon.svg"];
+const APP_FILES = ["./", "./index.html", "./styles.css", "./app.js", "./quran-readings.json", "./manifest.webmanifest", "./icon.svg", "./islamic-4k.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES)));
