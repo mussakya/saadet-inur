@@ -513,3 +513,42 @@ h1, h2, h3, p { margin-top: 0; }
   .juz-verse-count { font-size: 9px; }
   .juz-reading { font-size: 14px; }
 }
+
+@media (max-width: 760px) {
+  .topbar {
+    background: #fff !important;
+    border-color: #e1e7e1;
+  }
+  .page-heading {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .page-heading > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .page-heading h1 {
+    overflow-wrap: anywhere;
+  }
+  .date-pill {
+    flex: 0 0 auto;
+  }
+  .mobile-brand,
+  .mobile-brand strong {
+    color: #123d33 !important;
+    text-shadow: none;
+  }
+  .page-heading h1,
+  .section-row h2 {
+    color: #fff !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .85);
+  }
+  .page-heading .eyebrow {
+    color: #ffe2a2;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
+  }
+  .section-row .quiet-link {
+    color: #f3e5bd;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+  }
+}
