@@ -50,7 +50,6 @@ let state = readState();
 let activePage = "home";
 let activeMonth = monthKeys.find((month) => month.toLocaleLowerCase("tr") === hijriMonthName().toLocaleLowerCase("tr")) || monthKeys[0];
 let activeSurahId = 1;
-let quranMode = "arabic";
 let prayerData = null;
 let prayerStatus = "loading";
 let audio = null;
@@ -243,18 +242,29 @@ function renderTracker() {
 function renderQuran() {
   const options = surahs.map((name, index) => `<button class="surah-option ${index + 1 === activeSurahId ? "active" : ""}" data-surah="${index + 1}"><span class="surah-number"><span>${index + 1}</span></span><span class="surah-option-label"><span>${name}</span><small>Sure ${index + 1}</small></span></button>`).join("");
   return `${header("Kur’an-ı Kerim", "OKU, DİNLE, HUZUR BUL")}
-    <div class="quran-shell" data-mode="${quranMode}">
+    <div class="quran-shell">
       <nav class="surah-list" aria-label="Sure seç">${options}</nav>
       <section class="quran-reader">
         <div class="reader-head">
-          <div><span class="eyebrow">KUR’AN-I KERİM</span><h2 id="surah-title">${surahs[activeSurahId - 1]}</h2><p id="surah-meta">${quranMode === "arabic" ? "Arapça mushaf görünümü" : "Türkçe okunuş · 30 cüz"}</p></div>
+          <div><span class="eyebrow">KUR’AN-I KERİM</span><h2 id="surah-title">${surahs[activeSurahId - 1]}</h2><p id="surah-meta">Arapça mushaf · Türkçe okunuş</p></div>
           <div class="reader-controls"><button class="reader-control" id="font-size" aria-label="Yazı boyutunu büyüt">A+</button><button class="reader-control" id="audio-toggle">▶ Dinle</button></div>
         </div>
-        <div class="quran-mode-tabs" role="tablist" aria-label="Kur’an görünümü">
-          <button class="quran-mode-tab ${quranMode === "arabic" ? "active" : ""}" id="mode-arabic" role="tab" aria-selected="${quranMode === "arabic"}" data-quran-mode="arabic">۞ <span>Arapça Mushaf</span></button>
-          <button class="quran-mode-tab ${quranMode === "juz" ? "active" : ""}" id="mode-juz" role="tab" aria-selected="${quranMode === "juz"}" data-quran-mode="juz">☷ <span>Türkçe Okunuş · Cüzler</span></button>
+        <div class="quran-panels">
+          <section class="quran-panel quran-panel-arabic" aria-labelledby="arabic-panel-title">
+            <header class="quran-panel-heading">
+              <span class="quran-panel-icon" aria-hidden="true">۞</span>
+              <div><h3 id="arabic-panel-title">Arapça Mushaf</h3><p>Harekeli metin ve durak işaretleri</p></div>
+            </header>
+            <div id="arabic-content">${renderArabicPanel()}</div>
+          </section>
+          <section class="quran-panel quran-panel-turkish" aria-labelledby="turkish-panel-title">
+            <header class="quran-panel-heading">
+              <span class="quran-panel-icon" aria-hidden="true">Aa</span>
+              <div><h3 id="turkish-panel-title">Türkçe Okunuş</h3><p>Ayetlerin okunuşu cüzlere göre sıralı</p></div>
+            </header>
+            <div id="turkish-content">${renderJuzIndex()}</div>
+          </section>
         </div>
-        <div id="verse-content">${quranMode === "arabic" ? renderArabicPanel() : renderJuzIndex()}</div>
       </section>
     </div>`;
 }
@@ -421,13 +431,15 @@ async function loadSurah(id) {
   activeSurahId = Number(id);
   const title = document.querySelector("#surah-title");
   const meta = document.querySelector("#surah-meta");
-  const content = document.querySelector("#verse-content");
+  const arabicContent = document.querySelector("#arabic-content");
+  const turkishContent = document.querySelector("#turkish-content");
   const numericId = Number(id);
-  if (!title || !meta || !content) return;
+  if (!title || !meta || !arabicContent || !turkishContent) return;
   document.querySelectorAll(".surah-option").forEach((item) => item.classList.toggle("active", Number(item.dataset.surah) === numericId));
   title.textContent = surahs[numericId - 1];
-  meta.textContent = quranMode === "arabic" ? "Arapça mushaf görünümü" : "Türkçe okunuş · 30 cüz";
-  if (quranMode === "arabic") content.innerHTML = '<div class="loading-message">Arapça mushaf hazırlanıyor…</div>';
+  meta.textContent = "Arapça mushaf · Türkçe okunuş";
+  arabicContent.innerHTML = '<div class="loading-message">Arapça mushaf hazırlanıyor…</div>';
+  turkishContent.innerHTML = '<div class="loading-message">Türkçe okunuşlar yükleniyor…</div>';
   if (audio) { audio.pause(); audio = null; }
   const button = document.querySelector("#audio-toggle");
   if (button) {
@@ -436,15 +448,18 @@ async function loadSurah(id) {
   }
   try {
     await loadQuranData();
-    if (activePage === "quran" && activeSurahId === numericId && quranMode === "arabic") {
-      content.innerHTML = renderArabicPanel();
+    if (activePage === "quran" && activeSurahId === numericId) {
+      arabicContent.innerHTML = renderArabicPanel();
+      turkishContent.innerHTML = renderJuzIndex();
       meta.textContent = `${quranReadings[String(numericId)].verses.length} ayet · Hareke ve durak işaretleri`;
     }
   } catch (error) {
     console.error("Sure yüklenemedi:", error);
     if (activePage === "quran" && activeSurahId === numericId) {
       meta.textContent = "Kur’an verisi yüklenemedi";
-      content.innerHTML = '<div class="loading-message">Kur’an verisi açılamadı. Sayfayı yenileyip tekrar dene.</div>';
+      const message = '<div class="loading-message">Kur’an verisi açılamadı. Sayfayı yenileyip tekrar dene.</div>';
+      arabicContent.innerHTML = message;
+      turkishContent.innerHTML = message;
     }
   }
 }
@@ -513,22 +528,6 @@ document.addEventListener("click", async (event) => {
   }
   const surah = event.target.closest("[data-surah]");
   if (surah) { loadSurah(surah.dataset.surah); return; }
-  const quranModeButton = event.target.closest("[data-quran-mode]");
-  if (quranModeButton) {
-    quranMode = quranModeButton.dataset.quranMode;
-    render();
-    if (quranMode === "arabic") loadSurah(activeSurahId);
-    else loadQuranData().then(() => {
-      if (activePage === "quran" && quranMode === "juz") {
-        document.querySelector("#verse-content").innerHTML = renderJuzIndex();
-      }
-    }).catch((error) => {
-      console.error("Cüz okunuşları açılamadı:", error);
-      const content = document.querySelector("#verse-content");
-      if (content) content.innerHTML = '<div class="loading-message">Cüz okunuşları yüklenemedi. Sayfayı yenileyip tekrar dene.</div>';
-    });
-    return;
-  }
   if (event.target.closest("#font-size")) {
     document.querySelectorAll(".mushaf-text").forEach((verse) => {
       const current = Number.parseFloat(getComputedStyle(verse).fontSize);

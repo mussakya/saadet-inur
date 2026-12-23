@@ -25,7 +25,7 @@ Ardından `http://localhost:8000` adresini açın. Tarayıcı menüsünden uygul
 
 - Namaz vakitleri AlAdhan API üzerinden, Diyanet yöntemi (`method=13`) seçilerek alınır. Resmî yerel takvimle karşılaştırın.
 - Kur’an’ın Arapça metni ve Türkçe okunuşu Bakara’dan Nâs’a kadar uygulamanın yerel `quran-readings.json` verisiyle sunulur. Dosya 114 sure ve 6236 ayeti kapsar; yazılı okunuş tecvid eğitiminin veya hocadan öğrenmenin yerine geçmez.
-- Arapça mushaf ve Türkçe okunuş ayrı panellerde sunulur. Türkçe bölüm 30 cüz olarak gruplanır; Arapça görünümde harekeler ve mushaf durak işaretleri korunur.
+- Arapça mushaf ve Türkçe okunuş aynı ekranda, ayrı ve belirgin panellerde sunulur. Türkçe bölüm 30 cüz olarak gruplanır; Arapça görünümde harekeler ve mushaf durak işaretleri korunur. Arka plan deseni tüm sayfalarda düşük kontrastta tutularak metinlerin okunabilirliği korunur.
 - Türkçe okunuş verisi Açık Kuran verisiyle hazırlanmış Kitab projesinin Latin okunuş dosyalarından derlenmiştir; `quran-readings.json` bu uygulamada çevrim dışı kullanılmak üzere yerelleştirilmiştir.
 - Tilavet kayıtları Abdülbasit Abdussamed'in Murattal okuması olarak `cdn.islamic.network/quran/audio-surah/128/ar.abdulbasitmurattal/` üzerinden yüklenir.
 - Vakitler ve surelerin tamamı için internet bağlantısı gerekir. Namaz/oruç takip verileri yalnızca kullanılan tarayıcıda saklanır.
